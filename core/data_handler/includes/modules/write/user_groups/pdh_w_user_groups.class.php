@@ -58,10 +58,10 @@ if(!class_exists('pdh_w_user_groups')) {
 			$changes = false;
 
 			foreach($old as $varname => $value) {
-				if(${$varname} === '') {
-					${$varname} = $value;
+				if($$varname === '') {
+					$$varname = $value;
 				} else {
-					if(${$varname} != $value) {
+					if($$varname != $value) {
 						$changes = true;
 					}
 				}

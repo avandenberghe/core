@@ -1328,8 +1328,6 @@ class game extends gen_class {
 				'game_language'		=> $strGamelang,
 				'game_version'		=> $this->gameinfo()->version
 		);
-		
-		$itt_config = array();
 
 		//If write any data
 		if($intOverwriteData !== 0){
@@ -1735,7 +1733,8 @@ if(!class_exists('game_generic')) {
 			$language_file = $this->path.'language/'.$lang.'.php';
 			if(!isset($this->lang_file[$lang]) && is_file($language_file)) {
 				include($language_file);
-				$this->lang_file[$lang] = ${$lang.'_array'};
+				$langVar = $lang . '_array';
+				$this->lang_file[$lang] = $$langVar;
 				if(isset($lang_array)){
 					$this->arrNormalLang[$lang] = $lang_array;
 				}

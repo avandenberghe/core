@@ -59,7 +59,7 @@ if(!class_exists('pdh_w_rank')) {
 
 			$changes = false;
 			foreach($old as $varname => $value) {
-				if(${$varname} != $value) {
+				if($$varname != $value) {
 					$changes = true;
 				}
 			}

@@ -109,9 +109,9 @@ class core extends gen_class {
 		public function messages($messages){
 			foreach($messages as $message){
 				$name = (is_array($message)) ? 'message' : 'messages';
-				${$name}['showalways'] = (isset(${$name}['showalways'])) ? ${$name}['showalways'] : true;
-				${$name}['parent'] = (isset(${$name}['parent'])) ? ${$name}['parent'] : false;
-				$this->message(${$name}['text'], ${$name}['title'], ${$name}['color'], ${$name}['showalways'], ${$name}['parent']);
+				$$name['showalways'] = (isset($$name['showalways'])) ? $$name['showalways'] : true;
+				$$name['parent'] = (isset($$name['parent'])) ? $$name['parent'] : false;
+				$this->message($$name['text'], $$name['title'], $$name['color'], $$name['showalways'], $$name['parent']);
 				if(!is_array($message)){
 					break;
 				}

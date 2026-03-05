@@ -45,7 +45,7 @@ if(!class_exists('pdh_w_calendars')) {
 			$old['permissions']	= $this->pdh->get('calendars', 'permissions', array($id));
 			$changes		= false;
 			foreach($old as $varname => $value) {
-				if(${$varname} != $value) {
+				if($$varname != $value) {
 					$changes = true;
 				}
 			}
