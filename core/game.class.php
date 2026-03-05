@@ -68,7 +68,7 @@ class game extends gen_class {
 		} else {
 			$this->installer	= true;
 			$this->lang_name	= $lang_name;
-			$this->game			= $this->config->get('default_game');
+			$this->game			= '';
 		}
 	}
 
