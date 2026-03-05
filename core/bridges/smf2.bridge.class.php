@@ -72,7 +72,7 @@ class smf2_bridge extends bridge_generic {
 			return true;
 		}
 
-		if (sha1(strtolower(utf8_decode($strUsername)).$password) === $hash){
+		if (sha1(strtolower(mb_convert_encoding($strUsername, 'ISO-8859-1', 'UTF-8')).$password) === $hash){
 			return true;
 		}
 

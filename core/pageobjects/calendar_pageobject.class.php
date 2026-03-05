@@ -136,7 +136,7 @@ class calendar_pageobject extends pageobject {
 
 	// Operator/Admin: Delete an event in the calendar
 	public function delete_event(){
-		if($this->user->check_auth('a_cal_revent_conf', false) || $this->check_permission($this->in->get('deleteid', 0))){
+		if($this->user->check_auth('a_cal_revent_conf', false) || $this->check_permission($this->in->get('eventid', 0))){
 			$clones_selection	= $this->in->get('cc_selection', 'this');
 			$status				= $this->pdh->put('calendar_events', 'delete_cevent', array($this->in->get('deleteid', 0), $clones_selection));
 			$this->pdh->process_hook_queue();
@@ -316,7 +316,7 @@ class calendar_pageobject extends pageobject {
 								'eventid'		=> $calid,
 								'editable'		=> ($this->user->check_auth('a_cal_revent_conf', false) || $this->check_permission($calid)) ? true : false,
 								'title'			=> $this->in->decode_entity($this->pdh->get('calendar_events', 'name', array($calid))),
-								'url'			=> (!is_utf8($str)) ? utf8_encode($this->routing->build('calendarevent', $this->pdh->get('calendar_events', 'name', array($calid)), $calid)) : $this->routing->build('calendarevent', $this->pdh->get('calendar_events', 'name', array($calid)), $calid),
+								'url'			=> (!is_utf8($str)) ? mb_convert_encoding($this->routing->build('calendarevent', $this->pdh->get('calendar_events', 'name', array($calid)), $calid), 'UTF-8', 'ISO-8859-1') : $this->routing->build('calendarevent', $this->pdh->get('calendar_events', 'name', array($calid)), $calid),
 								'start'			=> $this->time->date('Y-m-d H:i', $this->pdh->get('calendar_events', 'time_start', array($calid))),
 								'end'			=> $this->time->date('Y-m-d H:i', $this->pdh->get('calendar_events', 'time_end', array($calid))),
 								'closed'		=> ($this->pdh->get('calendar_events', 'raidstatus', array($calid)) == 1) ? true : false,
@@ -338,7 +338,7 @@ class calendar_pageobject extends pageobject {
 								'type'			=> 'event',
 								'eventid'		=> $calid,
 								'editable'		=> ($this->user->check_auth('a_cal_revent_conf', false) || $this->check_permission($calid)) ? true : false,
-								'url'			=> (!is_utf8($str)) ? utf8_encode($this->routing->build('calendarevent', $this->pdh->get('calendar_events', 'name', array($calid)), $calid)) : $this->routing->build('calendarevent', $this->pdh->get('calendar_events', 'name', array($calid)), $calid),
+								'url'			=> (!is_utf8($str)) ? mb_convert_encoding($this->routing->build('calendarevent', $this->pdh->get('calendar_events', 'name', array($calid)), $calid), 'UTF-8', 'ISO-8859-1') : $this->routing->build('calendarevent', $this->pdh->get('calendar_events', 'name', array($calid)), $calid),
 								'title'			=> $this->pdh->get('calendar_events', 'name', array($calid)),
 								'start'			=> $this->time->date('Y-m-d H:i', $this->pdh->get('calendar_events', 'time_start', array($calid))),
 								'end'			=> $this->time->date('Y-m-d H:i', $this->pdh->get('calendar_events', 'time_end', array($calid, $alldayevents))),

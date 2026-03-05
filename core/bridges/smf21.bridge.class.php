@@ -70,7 +70,7 @@ class smf21_bridge extends bridge_generic {
 		//Use normal strtolower and not utf8_strotolower, because SMF2 does the same...
 		$blnResult = false;
 
-		if (sha1(strtolower(utf8_decode($strUsername)).$password) === $hash){
+		if (sha1(strtolower(mb_convert_encoding($strUsername, 'ISO-8859-1', 'UTF-8')).$password) === $hash){
 			$blnResult = true;
 		}
 
@@ -87,7 +87,7 @@ class smf21_bridge extends bridge_generic {
 		}
 
 		if(!$blnResult){
-			$blnResult = crypt(strtolower(utf8_decode($strUsername)).$password, $hash) === $hash;
+			$blnResult = crypt(strtolower(mb_convert_encoding($strUsername, 'ISO-8859-1', 'UTF-8')).$password, $hash) === $hash;
 		}
 
 		if(!$blnResult){

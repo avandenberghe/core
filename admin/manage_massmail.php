@@ -57,7 +57,7 @@ class Manage_Massmail extends page_generic {
 			$strContent = "";
 		}
 
-		$body = is_utf8($strContent) ? $strContent : utf8_encode($strContent);
+		$body = is_utf8($strContent) ? $strContent : mb_convert_encoding($strContent, 'UTF-8', 'ISO-8859-1');
 		if (preg_match('#{SUBJECT}(.*?){/SUBJECT}#', $body, $matches)){
 			$subject = $matches[1];
 			$body = str_replace($matches[0], '', $body);
@@ -462,7 +462,7 @@ class Manage_Massmail extends page_generic {
 				$strContent = "";
 			}
 
-			$body = is_utf8($strContent) ? $strContent : utf8_encode($strContent);
+			$body = is_utf8($strContent) ? $strContent : mb_convert_encoding($strContent, 'UTF-8', 'ISO-8859-1');
 			if (preg_match('#{SUBJECT}(.*?){/SUBJECT}#', $body, $matches)){
 				$subject = $matches[1];
 				$body = str_replace($matches[0], '', $body);
