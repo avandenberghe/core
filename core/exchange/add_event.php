@@ -51,7 +51,7 @@ if (!class_exists('exchange_add_event')){
 					$fltEventValue = (float)$arrBody['event_value'];
 
 					//Item Name
-					$strEventName = filter_var((string)$arrBody['event_name'], FILTER_SANITIZE_STRING);
+					$strEventName = htmlspecialchars(strip_tags((string)$arrBody['event_name']), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 
 					if($blnTest) return array('test' => 'success');
 

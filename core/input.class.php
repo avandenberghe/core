@@ -80,7 +80,7 @@ class input extends gen_class {
 			case 'double':
 			case 'string':
 			case 'noencquotes':
-			default:					$out = FILTER_SANITIZE_STRING;
+			default:					$out = FILTER_UNSAFE_RAW;
 		}
 		return $out;
 	}
@@ -96,7 +96,11 @@ class input extends gen_class {
 			case 'double': $out = $this->floatvalue($value);
 				break;
 
-			default: $out = $value;
+			case 'noencquotes': $out = htmlspecialchars(strip_tags((string)$value), ENT_NOQUOTES | ENT_SUBSTITUTE, 'UTF-8');
+			break;
+
+		case 'string':
+		default: $out = htmlspecialchars(strip_tags((string)$value), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 		}
 		return $out;
 	}
@@ -125,7 +129,7 @@ class input extends gen_class {
 		$retval = $default;
 
 		foreach($keys as &$key) {
-		$key = preg_replace('/[^0-9A-Za-z_]/', '', filter_var($key, FILTER_SANITIZE_STRING));	//clean the key
+		$key = preg_replace('/[^0-9A-Za-z_]/', '', strip_tags((string)$key));	//clean the key
 		}
 		unset($key);
 		$allkey = "['".implode("']['", $keys)."']";		//build the key string

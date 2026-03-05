@@ -71,7 +71,7 @@ if (!class_exists('exchange_add_raid')){
 					$intRaidEventID = intval($arrBody['raid_event_id']);
 					if (!in_array($intRaidEventID, $arrEventIDList)) return $this->pex->error('required data missing', 'event not found');
 
-					$strRaidNote = filter_var((string)$arrBody['raid_note'], FILTER_SANITIZE_STRING);
+					$strRaidNote = htmlspecialchars(strip_tags((string)$arrBody['raid_note']), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 
 					if($blnTest) return array('test' => 'success');
 

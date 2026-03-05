@@ -278,7 +278,7 @@ function sanitize($input){
 		return array_map("sanitize", $input);
 	}
 
-	return filter_var($input, FILTER_SANITIZE_STRING);
+	return htmlspecialchars(strip_tags((string)$input), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
 /**
@@ -1053,7 +1053,7 @@ function isFilelinkInFolder($strFilelink, $strFolder, $blnStrict=false){
 	}
 	$strFolder = str_replace(registry::get_const('root_path'), '', $strFolder);
 	
-	$strDocRoot = filter_var($_SERVER["DOCUMENT_ROOT"], FILTER_SANITIZE_STRING);
+	$strDocRoot = htmlspecialchars($_SERVER["DOCUMENT_ROOT"], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 	$strDocRoot = str_replace(array('\\', '/'), DIRECTORY_SEPARATOR, $strDocRoot);
 	$strDocRoot = realpath($strDocRoot);
 	//Sometimes, the Document Root is wrong, e.g. on Uberspace
